@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Implantação — Plataforma Digital Gov. Paraíba</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pb-blue: #0A2F6B;
+    --pb-teal: #00A896;
+    --pb-gold: #F5A623;
+    --pb-light: #E8F4F8;
+    --pb-dark: #05152F;
+    --pb-mid: #1B4F8A;
+    --pb-soft: #D1E8F0;
+    --text-main: #0D1B2A;
+    --text-muted: #4A6A8A;
+    --card-bg: #FFFFFF;
+    --border: #C5DCE8;
+    --accent: #00C4A7;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: #F0F6FA;
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+
+  /* ─── HERO LOGO ─── */
+  .hero-logo-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .hero-logo-bg {
+    background: rgba(255,255,255,.96);
+    border-radius: 16px;
+    padding: 10px 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.25), 0 0 0 1px rgba(255,255,255,.15);
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .hero-logo-img {
+    height: 64px;
+    width: auto;
+    display: block;
+    border-radius: 4px;
+  }
+  .hero-logo-divider {
+    width: 1px;
+    height: 56px;
+    background: rgba(255,255,255,.25);
+    flex-shrink: 0;
+  }
+  .hero-logo-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .hero-logo-sup {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .hero-logo-sub {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -.01em;
+    line-height: 1.1;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, var(--pb-dark) 0%, var(--pb-blue) 55%, var(--pb-mid) 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 80px 40px 100px;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(0,168,150,.25) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(245,166,35,.12) 0%, transparent 55%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(0,196,167,.18);
+    border: 1px solid rgba(0,196,167,.4);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    position: relative;
+    max-width: 820px;
+    margin: 0 auto 20px;
+  }
+  .hero h1 span { color: var(--pb-gold); }
+  .hero p {
+    color: rgba(255,255,255,.72);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    position: relative;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    padding: 18px 28px;
+    min-width: 140px;
+  }
+  .stat-pill .num {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--pb-gold);
+    line-height: 1;
+  }
+  .stat-pill .lbl {
+    display: block;
+    font-size: .78rem;
+    color: rgba(255,255,255,.65);
+    margin-top: 6px;
+    font-weight: 400;
+  }
+
+  /* ─── NAV TABS ─── */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    background: none;
+    border: none;
+    font-family: 'Sora', sans-serif;
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 16px 18px;
+    white-space: nowrap;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color .2s, border-color .2s;
+  }
+  .nav-tab:hover { color: var(--pb-blue); }
+  .nav-tab.active { color: var(--pb-blue); border-bottom-color: var(--pb-teal); }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    display: none;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    animation: fadeUp .4s ease both;
+  }
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .sec-header {
+    margin-bottom: 40px;
+  }
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--pb-teal);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .sec-header h2 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--pb-dark);
+    line-height: 1.2;
+  }
+  .sec-header p {
+    color: var(--text-muted);
+    margin-top: 12px;
+    font-size: .97rem;
+    line-height: 1.7;
+    max-width: 660px;
+  }
+
+  /* ─── CARDS GRID ─── */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: box-shadow .25s, transform .25s;
+  }
+  .card:hover {
+    box-shadow: 0 8px 32px rgba(10,47,107,.10);
+    transform: translateY(-3px);
+  }
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+  }
+  .icon-blue  { background: #E8F0FA; }
+  .icon-teal  { background: #E0F7F4; }
+  .icon-gold  { background: #FEF6E4; }
+  .icon-green { background: #E8F7EE; }
+  .icon-red   { background: #FDE8E8; }
+
+  .card h3 { font-size: 1.05rem; font-weight: 700; color: var(--pb-dark); margin-bottom: 10px; }
+  .card p  { font-size: .875rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* ─── TIMELINE ─── */
+  .timeline { position: relative; padding-left: 36px; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 14px; top: 0; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 36px;
+    padding: 24px 28px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -29px; top: 28px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--pb-teal);
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px var(--pb-teal);
+  }
+  .tl-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .badge-1 { background: #E0F7F4; color: #007A6E; }
+  .badge-2 { background: #E8F0FA; color: var(--pb-blue); }
+  .badge-3 { background: #FEF6E4; color: #B87A00; }
+  .badge-4 { background: #E8F7EE; color: #1A7A40; }
+
+  .tl-item h3 { font-size: 1.1rem; font-weight: 700; color: var(--pb-dark); margin-bottom: 8px; }
+  .tl-item p  { font-size: .875rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 14px; }
+
+  .tl-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .meta-tag {
+    font-size: .75rem;
+    padding: 4px 10px;
+    background: var(--pb-light);
+    color: var(--pb-blue);
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  /* ─── LIST DELIVERABLES ─── */
+  .deliver-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .deliver-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: .875rem; color: var(--text-muted); line-height: 1.5;
+  }
+  .deliver-list li::before {
+    content: '✓';
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    background: var(--pb-teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .65rem;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  /* ─── TABLE ─── */
+  .resp-table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: .845rem; }
+  thead { background: var(--pb-blue); color: #fff; }
+  thead th { padding: 14px 18px; text-align: left; font-weight: 600; letter-spacing: .02em; }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td { padding: 13px 18px; color: var(--text-muted); vertical-align: top; }
+  tbody tr:nth-child(even) { background: #F7FBFD; }
+  .td-lead { color: var(--pb-dark); font-weight: 600; }
+  .role-badge {
+    display: inline-block; font-size: .72rem; padding: 2px 8px;
+    border-radius: 6px; font-weight: 600; white-space: nowrap;
+  }
+  .role-a { background: #FFE8A0; color: #7A5000; }
+  .role-l { background: #C5E8FF; color: #0050A0; }
+  .role-r { background: #D4F7E8; color: #006630; }
+  .role-p { background: #F0E0FF; color: #5500A0; }
+  .role-i { background: #F0F0F0; color: #555; }
+
+  /* ─── RISK ─── */
+  .risk-grid { display: flex; flex-direction: column; gap: 14px; }
+  .risk-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left-width: 5px;
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+  }
+  .risk-high  { border-left-color: #E53E3E; }
+  .risk-med   { border-left-color: var(--pb-gold); }
+  .risk-low   { border-left-color: var(--pb-teal); }
+  .risk-item h4 { font-size: .92rem; font-weight: 700; color: var(--pb-dark); margin-bottom: 4px; }
+  .risk-item p  { font-size: .8rem; color: var(--text-muted); }
+  .risk-pill {
+    font-size: .72rem; font-weight: 700; padding: 4px 10px;
+    border-radius: 20px; white-space: nowrap; text-align: center;
+  }
+  .imp-alto  { background: #FDE8E8; color: #C53030; }
+  .imp-med   { background: #FEF6E4; color: #B07A00; }
+  .prob-alta { background: #FFE8E8; color: #C53030; }
+  .prob-med  { background: #FFF3CD; color: #856404; }
+
+  /* ─── PRIORITY MATRIX ─── */
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .matrix-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .matrix-card h4 { font-size: .95rem; font-weight: 700; color: var(--pb-dark); margin-bottom: 6px; }
+  .matrix-card .weight {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .8rem; color: var(--pb-teal); font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .matrix-card p { font-size: .83rem; color: var(--text-muted); line-height: 1.6; }
+  .criteria-bar {
+    height: 6px; border-radius: 3px;
+    background: linear-gradient(90deg, var(--pb-teal), var(--pb-blue));
+    margin-top: 12px; border-radius: 3px;
+  }
+
+  /* ─── ACTORS ─── */
+  .actor-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    cursor: pointer;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .actor-card:hover { box-shadow: 0 6px 24px rgba(10,47,107,.09); transform: translateY(-2px); }
+  .actor-card.open .actor-body { display: block; }
+  .actor-head { display: flex; align-items: center; gap: 16px; }
+  .actor-avatar {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .actor-head h3 { font-size: 1rem; font-weight: 700; color: var(--pb-dark); margin-bottom: 4px; }
+  .actor-head p  { font-size: .8rem; color: var(--text-muted); }
+  .actor-arrow { margin-left: auto; font-size: .9rem; color: var(--text-muted); transition: transform .25s; }
+  .actor-card.open .actor-arrow { transform: rotate(90deg); }
+  .actor-body { display: none; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .actor-body ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .actor-body li {
+    display: flex; gap: 8px; font-size: .845rem; color: var(--text-muted); line-height: 1.5;
+  }
+  .actor-body li::before { content: '→'; color: var(--pb-teal); font-weight: 700; flex-shrink: 0; }
+
+  /* ─── GREEN / RED BOXES ─── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width:600px) { .two-col { grid-template-columns: 1fr; } }
+  .do-box {
+    background: #E9FBF4; border: 1px solid #9FE3C5; border-radius: 14px; padding: 24px;
+  }
+  .dont-box {
+    background: #FDE8E8; border: 1px solid #F5AAAA; border-radius: 14px; padding: 24px;
+  }
+  .do-box h3, .dont-box h3 { font-size: 1rem; font-weight: 700; margin-bottom: 14px; }
+  .do-box h3   { color: #166A3A; }
+  .dont-box h3 { color: #9B1C1C; }
+  .do-box ul, .dont-box ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .do-box li, .dont-box li { font-size: .845rem; line-height: 1.55; display: flex; gap: 8px; }
+  .do-box li::before   { content: '✓'; color: #1A7A40; font-weight: 700; flex-shrink: 0; }
+  .dont-box li::before { content: '✕'; color: #C53030; font-weight: 700; flex-shrink: 0; }
+
+  /* ─── DECISION BOX ─── */
+  .decision-list { display: flex; flex-direction: column; gap: 12px; }
+  .decision-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .dec-num {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    background: var(--pb-blue);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .8rem; font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .decision-item p { font-size: .88rem; color: var(--text-muted); line-height: 1.6; margin-top: 4px; }
+
+  /* ─── URGENT ACTIONS ─── */
+  .action-table { display: flex; flex-direction: column; gap: 10px; }
+  .action-row {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .action-deadline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem; font-weight: 700;
+    color: var(--pb-teal);
+    white-space: nowrap; min-width: 90px;
+    background: #E0F7F4;
+    padding: 4px 10px; border-radius: 8px; text-align: center;
+  }
+  .action-row p { font-size: .875rem; color: var(--text-muted); }
+
+  /* ─── MESSAGE HERO ─── */
+  .msg-box {
+    background: linear-gradient(135deg, var(--pb-blue) 0%, var(--pb-mid) 100%);
+    border-radius: 20px; padding: 48px 44px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .msg-box::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(0,196,167,.2), transparent 60%);
+  }
+  .msg-box p {
+    font-size: 1.1rem; font-weight: 300; color: rgba(255,255,255,.85);
+    line-height: 1.8; max-width: 780px; margin: 0 auto;
+    position: relative; font-style: italic;
+  }
+  .msg-box p strong { font-weight: 700; color: var(--pb-gold); font-style: normal; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center; padding: 40px 24px;
+    font-size: .8rem; color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    background: #fff;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width: 700px) {
+    .hero { padding: 60px 24px 80px; }
+    .risk-item { grid-template-columns: 1fr; }
+    .action-row { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-logo-wrap">
+    <div class="hero-logo-bg">
+      <img src="data:image/jpeg;base64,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" alt="Governo da Paraíba" class="hero-logo-img" />
+    </div>
+    <div class="hero-logo-divider"></div>
+    <div class="hero-logo-text">
+      <span class="hero-logo-sup">Plataforma Digital</span>
+      <span class="hero-logo-sub">Guia de Implantação</span>
+    </div>
+  </div>
+  <h1>Visão Executiva dos<br><span>Próximos 120 Dias</span></h1>
+  <p>Estratégia por ondas, governança estruturada e entrega prática de resultados no Digitize.</p>
+  <div class="hero-stats">
+    <div class="stat-pill"><span class="num">120</span><span class="lbl">Dias de execução</span></div>
+    <div class="stat-pill"><span class="num">3–5</span><span class="lbl">Secretarias prioritárias</span></div>
+    <div class="stat-pill"><span class="num">10–20</span><span class="lbl">Processos no Digitize</span></div>
+    <div class="stat-pill"><span class="num">700+</span><span class="lbl">Serviços cadastrados</span></div>
+  </div>
+</header>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav-bar">
+  <button class="nav-tab active" onclick="showSection('visao')">🗺 Visão Geral</button>
+  <button class="nav-tab" onclick="showSection('fases')">📅 Fases do Projeto</button>
+  <button class="nav-tab" onclick="showSection('atores')">👥 Atores & Papéis</button>
+  <button class="nav-tab" onclick="showSection('priorizacao')">🎯 Priorização</button>
+  <button class="nav-tab" onclick="showSection('digitize')">⚙️ Uso do Digitize</button>
+  <button class="nav-tab" onclick="showSection('riscos')">⚠️ Riscos</button>
+  <button class="nav-tab" onclick="showSection('governanca')">📋 Governança</button>
+  <button class="nav-tab" onclick="showSection('decisoes')">✅ Decisões & Ações</button>
+</nav>
+
+<!-- ═══ VISÃO GERAL ═══ -->
+<section id="visao" class="section active">
+  <div class="sec-header">
+    <span class="sec-label">// Ponto de partida</span>
+    <h2>Estratégia dos 120 Dias</h2>
+    <p>A diretriz central é implantar resultados rápidos com governança mínima estruturada, priorizando processos simples, estratégicos e aderentes ao Digitize.</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:36px">
+    <div class="card">
+      <div class="card-icon icon-blue">🎯</div>
+      <h3>Objetivo Central</h3>
+      <p>Implantar processos reais funcionando no Digitize, utilizando critérios objetivos de priorização, governança formal e validação de regras de negócio.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-teal">🌊</div>
+      <h3>Abordagem por Ondas</h3>
+      <p>Implantação gradual começando por 3 a 5 secretarias e 10 a 20 processos de maior impacto e menor complexidade — resultado rápido sem comprometer qualidade.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-gold">🗂️</div>
+      <h3>Ponto de Partida</h3>
+      <p>Os 700+ serviços da Carta de Serviços são o insumo inicial, não o produto final. Cada serviço exige triagem, mapeamento e validação antes de entrar no Digitize.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-green">⚖️</div>
+      <h3>Dois Riscos a Evitar</h3>
+      <p><strong>Planejamento excessivo</strong> sem entrega prática compromete a expectativa da alta gestão. <strong>Velocidade sem critério</strong> gera retrabalho e perda de confiança na plataforma.</p>
+    </div>
+  </div>
+
+  <div class="sec-header" style="margin-top:48px">
+    <span class="sec-label">// Jornada do serviço</span>
+    <h2>Do Cadastro ao Processo Digital</h2>
+    <p>Todo serviço percorre uma jornada obrigatória antes de ser implantado no Digitize.</p>
+  </div>
+
+  <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px;overflow-x:auto;">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;min-width:600px">
+      <div style="background:var(--pb-light);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:var(--pb-blue);min-width:110px">📄 Carta de<br>Serviços</div>
+      <div style="color:var(--pb-teal);font-size:1.4rem;font-weight:700">→</div>
+      <div style="background:var(--pb-light);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:var(--pb-blue);min-width:110px">🔍 Revisão &<br>Qualificação</div>
+      <div style="color:var(--pb-teal);font-size:1.4rem;font-weight:700">→</div>
+      <div style="background:var(--pb-light);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:var(--pb-blue);min-width:110px">🗂 Triagem &<br>Priorização</div>
+      <div style="color:var(--pb-teal);font-size:1.4rem;font-weight:700">→</div>
+      <div style="background:var(--pb-light);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:var(--pb-blue);min-width:110px">🗺 Mapeamento<br>do Processo</div>
+      <div style="color:var(--pb-teal);font-size:1.4rem;font-weight:700">→</div>
+      <div style="background:var(--pb-light);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:var(--pb-blue);min-width:110px">📐 Regras de<br>Negócio</div>
+      <div style="color:var(--pb-teal);font-size:1.4rem;font-weight:700">→</div>
+      <div style="background:var(--pb-light);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:var(--pb-blue);min-width:110px">⚙️ Parametrização<br>no Digitize</div>
+      <div style="color:var(--pb-teal);font-size:1.4rem;font-weight:700">→</div>
+      <div style="background:var(--pb-light);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:var(--pb-blue);min-width:110px">🧪 Teste</div>
+      <div style="color:var(--pb-teal);font-size:1.4rem;font-weight:700">→</div>
+      <div style="background:linear-gradient(135deg,var(--pb-blue),var(--pb-teal));border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:#fff;min-width:110px">🚀 Implantação<br>Assistida</div>
+    </div>
+  </div>
+
+  <div class="sec-header" style="margin-top:48px">
+    <span class="sec-label">// Metas de referência</span>
+    <h2>Resultados Esperados</h2>
+  </div>
+
+  <div class="resp-table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th>Meta para 120 dias</th></tr></thead>
+      <tbody>
+        <tr><td class="td-lead">Secretarias priorizadas</td><td>3 a 5</td></tr>
+        <tr><td class="td-lead">Serviços triados da Carta</td><td>50 a 80</td></tr>
+        <tr><td class="td-lead">Serviços selecionados para mapeamento</td><td>20 a 30</td></tr>
+        <tr><td class="td-lead">Processos implantados no Digitize</td><td>10 a 20</td></tr>
+        <tr><td class="td-lead">Processo piloto com integração</td><td>1 (se viável tecnicamente)</td></tr>
+        <tr><td class="td-lead">Kit metodológico GEPRON</td><td>1 kit mínimo implantado</td></tr>
+        <tr><td class="td-lead">Matriz de priorização</td><td>1 matriz validada</td></tr>
+        <tr><td class="td-lead">Ritos de governança</td><td>Implantados e em funcionamento</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="msg-box" style="margin-top:40px">
+    <p><strong>Mensagem central:</strong> A Plataforma Digital já possui base ampla de serviços cadastrados, mas o sucesso depende de transformar esses serviços em processos digitais operacionais — com priorização, governança, mapeamento, validação e aderência ao Digitize. A implantação por ondas garante entrega rápida sem comprometer qualidade operacional.</p>
+  </div>
+</section>
+
+<!-- ═══ FASES ═══ -->
+<section id="fases" class="section">
+  <div class="sec-header">
+    <span class="sec-label">// Cronograma</span>
+    <h2>As 4 Fases de Execução</h2>
+    <p>O projeto é dividido em quatro fases de 30 dias cada, com objetivos, ações e entregáveis bem definidos.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <span class="tl-badge badge-1">Dias 1–30</span>
+      <h3>Fase 1 — Organização, Priorização e Definição da 1ª Onda</h3>
+      <p>Criar a base mínima de governança, metodologia, priorização e seleção das secretarias e processos candidatos à implantação.</p>
+      <div class="tl-meta">
+        <span class="meta-tag">Governança / Coordenação</span>
+        <span class="meta-tag">Alta Gestão</span>
+        <span class="meta-tag">GEPRON</span>
+        <span class="meta-tag">GESED</span>
+      </div>
+      <ul class="deliver-list" style="margin-top:18px">
+        <li>Lista de secretarias priorizadas com matriz aplicada</li>
+        <li>Lista inicial de 20–30 serviços/processos candidatos</li>
+        <li>Matriz de responsabilidades formalizada</li>
+        <li>Modelo mínimo de levantamento e validação de processo</li>
+        <li>Cronograma executivo dos 120 dias</li>
+        <li>Ritos de acompanhamento definidos e agendados</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-badge badge-2">Dias 31–60</span>
+      <h3>Fase 2 — Mapeamento, Validação e Desenho dos Processos</h3>
+      <p>Transformar serviços priorizados em processos operacionais minimamente mapeados e validados — AS IS e TO BE.</p>
+      <div class="tl-meta">
+        <span class="meta-tag">GEPRON</span>
+        <span class="meta-tag">GESED</span>
+        <span class="meta-tag">Órgãos</span>
+        <span class="meta-tag">Contratada</span>
+      </div>
+      <ul class="deliver-list" style="margin-top:18px">
+        <li>Processos mapeados em versão simplificada (AS IS / TO BE)</li>
+        <li>Regras de negócio validadas com os órgãos</li>
+        <li>Lista de processos aptos ao Digitize</li>
+        <li>Lista de processos que dependem de ajuste</li>
+        <li>Backlog priorizado para parametrização</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-badge badge-3">Dias 61–90</span>
+      <h3>Fase 3 — Parametrização, Testes e Ajustes</h3>
+      <p>Parametrizar os processos priorizados no Digitize, realizar testes operacionais e corrigir inconsistências antes da implantação.</p>
+      <div class="tl-meta">
+        <span class="meta-tag">Contratada</span>
+        <span class="meta-tag">GEPRON</span>
+        <span class="meta-tag">Órgãos</span>
+        <span class="meta-tag">Governança</span>
+      </div>
+      <ul class="deliver-list" style="margin-top:18px">
+        <li>Processos configurados e testados no Digitize</li>
+        <li>Evidências de teste documentadas</li>
+        <li>Lista de ajustes realizados e pendências críticas</li>
+        <li>Relatório de aderência operacional</li>
+        <li>Decisão sobre piloto de integração</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-badge badge-4">Dias 91–120</span>
+      <h3>Fase 4 — Implantação Assistida e Preparação do Lançamento</h3>
+      <p>Implantar os processos selecionados, capacitar pontos focais e preparar evidências de resultado para a alta gestão.</p>
+      <div class="tl-meta">
+        <span class="meta-tag">Contratada</span>
+        <span class="meta-tag">GEPRON</span>
+        <span class="meta-tag">GESED</span>
+        <span class="meta-tag">Alta Gestão</span>
+      </div>
+      <ul class="deliver-list" style="margin-top:18px">
+        <li>10 a 20 processos funcionando no Digitize</li>
+        <li>3 a 5 secretarias com implantação inicial operacional</li>
+        <li>Pontos focais capacitados nos órgãos</li>
+        <li>Relatório executivo de implantação</li>
+        <li>Plano da próxima onda de expansão definido</li>
+        <li>Evidências para apresentação do lançamento</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ATORES ═══ -->
+<section id="atores" class="section">
+  <div class="sec-header">
+    <span class="sec-label">// Responsabilidades</span>
+    <h2>Atores Institucionais</h2>
+    <p>Clique em cada ator para ver suas atribuições detalhadas no projeto.</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:40px" id="actors-grid">
+    <div class="actor-card" onclick="toggleActor(this)">
+      <div class="actor-head">
+        <div class="actor-avatar icon-gold">🏛️</div>
+        <div><h3>Alta Gestão</h3><p>Patrocínio institucional e decisões estratégicas</p></div>
+        <span class="actor-arrow">▶</span>
+      </div>
+      <div class="actor-body">
+        <ul>
+          <li>Aprovar secretarias prioritárias e critérios de priorização</li>
+          <li>Resolver conflitos de agenda e prioridade entre órgãos</li>
+          <li>Garantir mobilização institucional dos órgãos selecionados</li>
+          <li>Validar o escopo mínimo do lançamento em 120 dias</li>
+          <li>Acompanhar resultados executivos quinzenalmente</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="actor-card" onclick="toggleActor(this)">
+      <div class="actor-head">
+        <div class="actor-avatar icon-blue">📊</div>
+        <div><h3>Governança / Coordenação</h3><p>Ritos, responsabilidades e acompanhamento</p></div>
+        <span class="actor-arrow">▶</span>
+      </div>
+      <div class="actor-body">
+        <ul>
+          <li>Estruturar o modelo de governança dos 120 dias</li>
+          <li>Organizar reuniões executivas e operacionais</li>
+          <li>Manter matriz de responsabilidade atualizada</li>
+          <li>Acompanhar riscos, pendências e decisões críticas</li>
+          <li>Reportar evolução à alta gestão semanalmente</li>
+          <li>Garantir alinhamento entre GEPRON, GESED, órgãos e contratada</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="actor-card" onclick="toggleActor(this)">
+      <div class="actor-head">
+        <div class="actor-avatar icon-teal">🗺️</div>
+        <div><h3>GEPRON</h3><p>Processos, regras de negócio e aderência operacional</p></div>
+        <span class="actor-arrow">▶</span>
+      </div>
+      <div class="actor-body">
+        <ul>
+          <li>Definir metodologia mínima de levantamento e mapeamento</li>
+          <li>Apoiar a triagem dos serviços que poderão virar processos</li>
+          <li>Classificar complexidade dos processos selecionados</li>
+          <li>Validar fluxos propostos pelos órgãos</li>
+          <li>Revisar e validar tecnicamente as regras de negócio</li>
+          <li>Avaliar aderência do processo ao Digitize</li>
+          <li>Orientar padronização de processos nos órgãos</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="actor-card" onclick="toggleActor(this)">
+      <div class="actor-head">
+        <div class="actor-avatar icon-green">📋</div>
+        <div><h3>GESED</h3><p>Carta de Serviços e jornada do cidadão</p></div>
+        <span class="actor-arrow">▶</span>
+      </div>
+      <div class="actor-body">
+        <ul>
+          <li>Revisar serviços cadastrados na Carta de Serviços</li>
+          <li>Atualizar e padronizar linguagem, requisitos e canais</li>
+          <li>Identificar serviços com potencial de digitalização</li>
+          <li>Apoiar a organização da jornada do cidadão</li>
+          <li>Alinhar a Carta de Serviços com os processos priorizados</li>
+          <li>Atuar antes ou em paralelo ao mapeamento da GEPRON</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="actor-card" onclick="toggleActor(this)">
+      <div class="actor-head">
+        <div class="actor-avatar icon-blue">🏢</div>
+        <div><h3>Órgãos e Secretarias</h3><p>Conhecimento do processo real e operação</p></div>
+        <span class="actor-arrow">▶</span>
+      </div>
+      <div class="actor-body">
+        <ul>
+          <li>Indicar ponto focal para acompanhar a implantação</li>
+          <li>Validar dados da Carta de Serviços do órgão</li>
+          <li>Informar o fluxo atual do serviço (AS IS)</li>
+          <li>Validar regras de negócio com o órgão</li>
+          <li>Participar dos testes operacionais no Digitize</li>
+          <li>Assumir a operação do processo digital após implantação</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="actor-card" onclick="toggleActor(this)">
+      <div class="actor-head">
+        <div class="actor-avatar icon-red">⚙️</div>
+        <div><h3>Contratada</h3><p>Configuração técnica, suporte e evolução do Digitize</p></div>
+        <span class="actor-arrow">▶</span>
+      </div>
+      <div class="actor-body">
+        <ul>
+          <li>Parametrizar processos priorizados no Digitize</li>
+          <li>Apoiar testes e validações técnicas</li>
+          <li>Informar limitações técnicas da plataforma</li>
+          <li>Propor alternativas de configuração quando necessário</li>
+          <li>Apoiar o piloto de integração</li>
+          <li>Corrigir falhas identificadas nos testes</li>
+          <li>Documentar limitações e dependências técnicas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-header" style="margin-top:16px">
+    <span class="sec-label">// Matriz RACI</span>
+    <h2>Responsabilidades por Atividade</h2>
+  </div>
+
+  <div class="resp-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Atividade</th>
+          <th>Alta Gestão</th>
+          <th>Governança</th>
+          <th>GEPRON</th>
+          <th>GESED</th>
+          <th>Órgão</th>
+          <th>Contratada</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-lead">Definir secretarias prioritárias</td>
+          <td><span class="role-badge role-a">Aprova</span></td>
+          <td><span class="role-badge role-l">Coordena</span></td>
+          <td><span class="role-badge role-r">Recomenda</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+          <td><span class="role-badge role-p">Participa</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+        </tr>
+        <tr>
+          <td class="td-lead">Revisar Carta de Serviços</td>
+          <td><span class="role-badge role-i">Acompanha</span></td>
+          <td><span class="role-badge role-i">Monitora</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+          <td><span class="role-badge role-l">Lidera</span></td>
+          <td><span class="role-badge role-a">Valida</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+        </tr>
+        <tr>
+          <td class="td-lead">Priorizar processos</td>
+          <td><span class="role-badge role-a">Aprova</span></td>
+          <td><span class="role-badge role-l">Coordena</span></td>
+          <td><span class="role-badge role-l">Lidera tec.</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+          <td><span class="role-badge role-p">Participa</span></td>
+          <td><span class="role-badge role-r">Informa</span></td>
+        </tr>
+        <tr>
+          <td class="td-lead">Mapear processos</td>
+          <td><span class="role-badge role-i">Acompanha</span></td>
+          <td><span class="role-badge role-i">Monitora</span></td>
+          <td><span class="role-badge role-l">Lidera</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+          <td><span class="role-badge role-a">Executa/val.</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+        </tr>
+        <tr>
+          <td class="td-lead">Parametrizar no Digitize</td>
+          <td><span class="role-badge role-i">Acompanha</span></td>
+          <td><span class="role-badge role-i">Monitora</span></td>
+          <td><span class="role-badge role-a">Val. aderência</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+          <td><span class="role-badge role-p">Testa</span></td>
+          <td><span class="role-badge role-l">Lidera</span></td>
+        </tr>
+        <tr>
+          <td class="td-lead">Autorizar implantação</td>
+          <td><span class="role-badge role-a">Aprova</span></td>
+          <td><span class="role-badge role-l">Coordena</span></td>
+          <td><span class="role-badge role-r">Recomenda</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+          <td><span class="role-badge role-a">Valida</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+        </tr>
+        <tr>
+          <td class="td-lead">Acompanhar riscos</td>
+          <td><span class="role-badge role-i">Acompanha</span></td>
+          <td><span class="role-badge role-l">Lidera</span></td>
+          <td><span class="role-badge role-r">Informa</span></td>
+          <td><span class="role-badge role-r">Informa</span></td>
+          <td><span class="role-badge role-r">Informa</span></td>
+          <td><span class="role-badge role-r">Informa</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ PRIORIZAÇÃO ═══ -->
+<section id="priorizacao" class="section">
+  <div class="sec-header">
+    <span class="sec-label">// Critérios objetivos</span>
+    <h2>Como Priorizar Secretarias e Processos</h2>
+    <p>Duas matrizes de priorização garantem escolhas objetivas — uma para selecionar secretarias, outra para selecionar processos dentro delas.</p>
+  </div>
+
+  <h3 style="font-size:1.1rem;color:var(--pb-dark);margin-bottom:20px;">1. Matriz de Priorização de Secretarias</h3>
+  <div class="matrix-grid" style="margin-bottom:40px">
+    <div class="matrix-card">
+      <h4>Impacto no cidadão</h4>
+      <div class="weight">Peso: 25%</div>
+      <p>A secretaria possui serviços de grande relevância para a população paraibana?</p>
+      <div class="criteria-bar" style="width:100%"></div>
+    </div>
+    <div class="matrix-card">
+      <h4>Volume de atendimento</h4>
+      <div class="weight">Peso: 20%</div>
+      <p>Existe alta demanda ou recorrência de solicitações nos serviços do órgão?</p>
+      <div class="criteria-bar" style="width:80%"></div>
+    </div>
+    <div class="matrix-card">
+      <h4>Maturidade institucional</h4>
+      <div class="weight">Peso: 15%</div>
+      <p>O órgão possui equipe disponível, ponto focal e capacidade de validação?</p>
+      <div class="criteria-bar" style="width:60%"></div>
+    </div>
+    <div class="matrix-card">
+      <h4>Aderência ao Digitize</h4>
+      <div class="weight">Peso: 15%</div>
+      <p>Os serviços podem ser operacionalizados com os recursos atuais do Digitize?</p>
+      <div class="criteria-bar" style="width:60%"></div>
+    </div>
+    <div class="matrix-card">
+      <h4>Visibilidade estratégica</h4>
+      <div class="weight">Peso: 10%</div>
+      <p>A entrega gera valor institucional relevante para o lançamento da plataforma?</p>
+      <div class="criteria-bar" style="width:40%"></div>
+    </div>
+    <div class="matrix-card">
+      <h4>Qualidade da Carta de Serviços</h4>
+      <div class="weight">Peso: 10%</div>
+      <p>Os serviços já estão minimamente cadastrados e são rapidamente revisáveis?</p>
+      <div class="criteria-bar" style="width:40%"></div>
+    </div>
+    <div class="matrix-card">
+      <h4>Risco de implantação</h4>
+      <div class="weight">Peso: 5%</div>
+      <p>O órgão apresenta baixo risco político, técnico e operacional?</p>
+      <div class="criteria-bar" style="width:20%"></div>
+    </div>
+  </div>
+
+  <div style="background:#E0F7F4;border:1px solid #9FE3C5;border-radius:14px;padding:20px 24px;margin-bottom:40px">
+    <p style="font-size:.88rem;color:#0A5A50;line-height:1.6"><strong>Escala de notas:</strong> 1 = Baixa aderência &nbsp;|&nbsp; 2 = Aderência limitada &nbsp;|&nbsp; 3 = Aderência média &nbsp;|&nbsp; 4 = Boa aderência &nbsp;|&nbsp; 5 = Alta aderência. A pontuação final orienta a seleção das 3 a 5 secretarias iniciais.</p>
+  </div>
+
+  <h3 style="font-size:1.1rem;color:var(--pb-dark);margin-bottom:20px;">2. Matriz de Priorização de Processos</h3>
+  <div class="resp-table-wrap" style="margin-bottom:24px">
+    <table>
+      <thead><tr><th>Critério</th><th>Peso</th><th>Orientação</th></tr></thead>
+      <tbody>
+        <tr><td class="td-lead">Impacto direto no cidadão</td><td>20%</td><td>Priorizar serviços percebidos pelo cidadão</td></tr>
+        <tr><td class="td-lead">Simplicidade do fluxo</td><td>20%</td><td>Priorizar processos lineares e menos complexos</td></tr>
+        <tr><td class="td-lead">Aderência ao Digitize</td><td>20%</td><td>Priorizar processos compatíveis com funcionalidades atuais</td></tr>
+        <tr><td class="td-lead">Volume de demanda</td><td>15%</td><td>Priorizar serviços com maior recorrência</td></tr>
+        <tr><td class="td-lead">Necessidade de integração</td><td>10%</td><td>Quanto menor a dependência de integração, melhor para 1ª onda</td></tr>
+        <tr><td class="td-lead">Maturidade da informação</td><td>10%</td><td>Priorizar serviços com dados mais completos disponíveis</td></tr>
+        <tr><td class="td-lead">Risco operacional</td><td>5%</td><td>Priorizar menor risco de falha no lançamento</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="resp-table-wrap">
+    <table>
+      <thead><tr><th>Pontuação</th><th>Classificação</th><th>Direcionamento</th></tr></thead>
+      <tbody>
+        <tr><td class="td-lead">80 a 100</td><td><span class="role-badge role-l">Prioridade Alta</span></td><td>Candidato à implantação nos 120 dias</td></tr>
+        <tr><td class="td-lead">60 a 79</td><td><span class="role-badge role-a">Prioridade Média</span></td><td>Candidato à segunda onda ou implantação assistida</td></tr>
+        <tr><td class="td-lead">40 a 59</td><td><span class="role-badge role-p">Prioridade Baixa</span></td><td>Requer amadurecimento antes da implantação</td></tr>
+        <tr><td class="td-lead">Abaixo de 40</td><td><span class="role-badge role-i">Não recomendado</span></td><td>Manter no backlog para análise futura</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ DIGITIZE ═══ -->
+<section id="digitize" class="section">
+  <div class="sec-header">
+    <span class="sec-label">// Uso da plataforma</span>
+    <h2>O Que Implantar no Digitize</h2>
+    <p>O Digitize tem maturidade para processos específicos. A seleção correta do que implantar primeiro é decisiva para o sucesso da primeira onda.</p>
+  </div>
+
+  <div class="two-col" style="margin-bottom:40px">
+    <div class="do-box">
+      <h3>✅ Recomendado para a 1ª Onda</h3>
+      <ul>
+        <li>Tramitação linear com etapas bem definidas</li>
+        <li>Fluxo simples ou moderado sem muitas ramificações</li>
+        <li>Formulário eletrônico com envio de anexos</li>
+        <li>Etapas de análise e aprovação sequencial</li>
+        <li>Baixa dependência de integração externa</li>
+        <li>Regra de negócio clara e validada pelo órgão</li>
+        <li>Solicitação com formulário + envio de documentos</li>
+        <li>Análise interna + aprovação simples + emissão de resposta</li>
+        <li>Acompanhamento pelo cidadão via portal</li>
+      </ul>
+    </div>
+    <div class="dont-box">
+      <h3>❌ Evitar na 1ª Onda</h3>
+      <ul>
+        <li>Alta complexidade decisória com muitas exceções</li>
+        <li>Múltiplos órgãos envolvidos no mesmo processo</li>
+        <li>Dependência crítica de integração ainda não testada</li>
+        <li>Automações avançadas ainda em desenvolvimento</li>
+        <li>Regras de negócio instáveis ou em revisão</li>
+        <li>Baixa clareza sobre responsáveis pela decisão</li>
+        <li>Alto risco de exposição pública em caso de falha</li>
+        <li>Processos com risco jurídico elevado</li>
+        <li>Processos sem ponto focal definido no órgão</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-header">
+    <span class="sec-label">// Integração</span>
+    <h2>Diretriz para Integrações</h2>
+  </div>
+
+  <div class="card" style="border-left: 4px solid var(--pb-gold)">
+    <div class="card-icon icon-gold">🔌</div>
+    <h3>Piloto Controlado de Integração</h3>
+    <p>Como ainda não existe um processo piloto de integração validado, recomenda-se selecionar <strong>apenas um processo piloto</strong>, preferencialmente de média complexidade e com baixo risco operacional, para testar a capacidade real do Digitize antes de ampliar esse tipo de implantação. Não iniciar com processos que dependam de integrações ainda não testadas.</p>
+  </div>
+
+  <div class="sec-header" style="margin-top:40px">
+    <span class="sec-label">// GEPRON</span>
+    <h2>Kit Mínimo Metodológico</h2>
+    <p>A GEPRON deve criar e aplicar estes instrumentos para os 120 dias.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-icon icon-blue">📝</div>
+      <h3>Formulário de Levantamento</h3>
+      <p>Nome, órgão, público-alvo, documentos, etapas, responsáveis, sistemas, regras de negócio, prazos, exceções e riscos.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-teal">📊</div>
+      <h3>Modelo de Complexidade</h3>
+      <p>Classificação: baixa, média, alta, dependente de integração, ou não recomendado para primeira onda.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-gold">⚖️</div>
+      <h3>Validação de Regra de Negócio</h3>
+      <p>Regra, responsável, impacto no fluxo, dependência legal, impacto no Digitize e status de aprovação.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-green">🗺️</div>
+      <h3>Fluxo AS IS / TO BE</h3>
+      <p>Como funciona hoje vs. como funcionará no Digitize, com mudanças necessárias e pontos de atenção.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-blue">✅</div>
+      <h3>Checklist "Pronto para Parametrizar"</h3>
+      <p>Serviço revisado, fluxo validado, regra aprovada, aderência confirmada, ponto focal definido e documentos prontos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RISCOS ═══ -->
+<section id="riscos" class="section">
+  <div class="sec-header">
+    <span class="sec-label">// Gestão de riscos</span>
+    <h2>Riscos Iniciais e Direcionamentos</h2>
+    <p>Monitorar semanalmente. Riscos críticos exigem resposta imediata da Governança e da Alta Gestão.</p>
+  </div>
+
+  <div class="risk-grid">
+    <div class="risk-item risk-high">
+      <div>
+        <h4>Confundir Carta de Serviços com processo pronto</h4>
+        <p>Direcionamento: Criar etapa obrigatória de triagem e mapeamento antes de qualquer parametrização.</p>
+      </div>
+      <span class="risk-pill imp-alto">Impacto Alto</span>
+      <span class="risk-pill prob-alta">Prob. Alta</span>
+    </div>
+    <div class="risk-item risk-high">
+      <div>
+        <h4>Escolha de secretarias sem critério objetivo</h4>
+        <p>Direcionamento: Aplicar matriz de priorização aprovada pela alta gestão antes de qualquer seleção.</p>
+      </div>
+      <span class="risk-pill imp-alto">Impacto Alto</span>
+      <span class="risk-pill prob-alta">Prob. Alta</span>
+    </div>
+    <div class="risk-item risk-high">
+      <div>
+        <h4>Pressão por entrega rápida comprometer qualidade</h4>
+        <p>Direcionamento: Implantar por ondas, com critérios claros de pronto/não pronto antes de avançar.</p>
+      </div>
+      <span class="risk-pill imp-alto">Impacto Alto</span>
+      <span class="risk-pill prob-alta">Prob. Alta</span>
+    </div>
+    <div class="risk-item risk-high">
+      <div>
+        <h4>Falta de metodologia da GEPRON</h4>
+        <p>Direcionamento: Criar kit mínimo de levantamento, mapeamento e validação nas primeiras semanas.</p>
+      </div>
+      <span class="risk-pill imp-alto">Impacto Alto</span>
+      <span class="risk-pill prob-alta">Prob. Alta</span>
+    </div>
+    <div class="risk-item risk-high">
+      <div>
+        <h4>Escolher processos complexos demais</h4>
+        <p>Direcionamento: Priorizar processos simples e aderentes ao Digitize usando a matriz de processos.</p>
+      </div>
+      <span class="risk-pill imp-alto">Impacto Alto</span>
+      <span class="risk-pill prob-med">Prob. Média</span>
+    </div>
+    <div class="risk-item risk-high">
+      <div>
+        <h4>Digitize não atender processos com integração</h4>
+        <p>Direcionamento: Realizar apenas um piloto de integração controlado antes de ampliar.</p>
+      </div>
+      <span class="risk-pill imp-alto">Impacto Alto</span>
+      <span class="risk-pill prob-med">Prob. Média</span>
+    </div>
+    <div class="risk-item risk-high">
+      <div>
+        <h4>Baixa participação dos órgãos</h4>
+        <p>Direcionamento: Exigir ponto focal formal e validação assinada em cada etapa.</p>
+      </div>
+      <span class="risk-pill imp-alto">Impacto Alto</span>
+      <span class="risk-pill prob-med">Prob. Média</span>
+    </div>
+    <div class="risk-item risk-med">
+      <div>
+        <h4>Sobreposição entre GESED e GEPRON</h4>
+        <p>Direcionamento: Formalizar matriz de responsabilidade com papéis distintos para cada área.</p>
+      </div>
+      <span class="risk-pill imp-med">Impacto Médio</span>
+      <span class="risk-pill prob-med">Prob. Média</span>
+    </div>
+    <div class="risk-item risk-med">
+      <div>
+        <h4>Falta de capacitação dos servidores</h4>
+        <p>Direcionamento: Prever capacitação mínima obrigatória antes da operação de cada processo.</p>
+      </div>
+      <span class="risk-pill imp-med">Impacto Médio</span>
+      <span class="risk-pill prob-med">Prob. Média</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GOVERNANÇA ═══ -->
+<section id="governanca" class="section">
+  <div class="sec-header">
+    <span class="sec-label">// Ritos e indicadores</span>
+    <h2>Modelo de Governança dos 120 Dias</h2>
+    <p>Ritos regulares garantem ritmo de decisão, acompanhamento e controle. Indicadores medem o que importa.</p>
+  </div>
+
+  <div class="resp-table-wrap" style="margin-bottom:40px">
+    <table>
+      <thead><tr><th>Rito</th><th>Frequência</th><th>Participantes</th><th>Objetivo</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="td-lead">Reunião executiva</td>
+          <td>Quinzenal</td>
+          <td>Alta Gestão, Governança, GEPRON, GESED</td>
+          <td>Decisão, priorização e remoção de impedimentos</td>
+        </tr>
+        <tr>
+          <td class="td-lead">Reunião operacional</td>
+          <td>Semanal</td>
+          <td>Governança, GEPRON, GESED, Contratada, Órgãos</td>
+          <td>Acompanhamento de atividades e pendências</td>
+        </tr>
+        <tr>
+          <td class="td-lead">Comitê de riscos</td>
+          <td>Semanal ou Quinzenal</td>
+          <td>Governança, GEPRON, GESED, Contratada</td>
+          <td>Controle de riscos e limitações identificadas</td>
+        </tr>
+        <tr>
+          <td class="td-lead">Oficina com órgão</td>
+          <td>Sob demanda</td>
+          <td>GEPRON, GESED, Órgão, Contratada</td>
+          <td>Levantamento, validação e testes de processo</td>
+        </tr>
+        <tr>
+          <td class="td-lead">Report executivo</td>
+          <td>Semanal</td>
+          <td>Governança / Coordenação</td>
+          <td>Consolidar avanço para tomada de decisão</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-header">
+    <span class="sec-label">// Dashboard de acompanhamento</span>
+    <h2>Indicadores Mínimos</h2>
+  </div>
+
+  <div class="grid-3">
+    <div class="card"><div class="card-icon icon-blue">🏛️</div><h3>Secretarias priorizadas</h3><p>Medir o avanço da estratégia de seleção de órgãos.</p></div>
+    <div class="card"><div class="card-icon icon-teal">📋</div><h3>Serviços revisados</h3><p>Medir a atuação da GESED na qualificação da Carta de Serviços.</p></div>
+    <div class="card"><div class="card-icon icon-gold">🗂️</div><h3>Processos triados</h3><p>Medir conversão da Carta de Serviços em pipeline de digitalização.</p></div>
+    <div class="card"><div class="card-icon icon-green">🗺️</div><h3>Processos mapeados</h3><p>Medir a atuação da GEPRON no mapeamento dos fluxos.</p></div>
+    <div class="card"><div class="card-icon icon-blue">⚙️</div><h3>Processos parametrizados</h3><p>Medir o avanço técnico da contratada no Digitize.</p></div>
+    <div class="card"><div class="card-icon icon-teal">🧪</div><h3>Processos testados</h3><p>Medir a maturidade operacional para implantação.</p></div>
+    <div class="card"><div class="card-icon icon-gold">🚀</div><h3>Processos implantados</h3><p>Medir o resultado concreto entregue ao cidadão.</p></div>
+    <div class="card"><div class="card-icon icon-red">⚠️</div><h3>Riscos críticos abertos</h3><p>Medir a exposição do projeto e necessidade de intervenção.</p></div>
+    <div class="card"><div class="card-icon icon-blue">📌</div><h3>Pendências por ator</h3><p>Medir gargalos de responsabilidade e acelerar resolução.</p></div>
+  </div>
+</section>
+
+<!-- ═══ DECISÕES ═══ -->
+<section id="decisoes" class="section">
+  <div class="sec-header">
+    <span class="sec-label">// Alta gestão</span>
+    <h2>Decisões que a Alta Gestão Precisa Tomar</h2>
+    <p>Para viabilizar os próximos 120 dias, estas deliberações são necessárias o quanto antes.</p>
+  </div>
+
+  <div class="decision-list" style="margin-bottom:48px">
+    <div class="decision-item"><div class="dec-num">1</div><div><p>Aprovação da estratégia de implantação por ondas com metas definidas</p></div></div>
+    <div class="decision-item"><div class="dec-num">2</div><div><p>Aprovação dos critérios e pesos da matriz de priorização de secretarias</p></div></div>
+    <div class="decision-item"><div class="dec-num">3</div><div><p>Definição das 3 a 5 secretarias iniciais da primeira onda</p></div></div>
+    <div class="decision-item"><div class="dec-num">4</div><div><p>Validação da meta mínima de 10 a 20 processos funcionando no Digitize</p></div></div>
+    <div class="decision-item"><div class="dec-num">5</div><div><p>Formalização dos papéis de GEPRON, GESED, Governança, Coordenação, órgãos e contratada</p></div></div>
+    <div class="decision-item"><div class="dec-num">6</div><div><p>Autorização para mobilização formal dos órgãos selecionados</p></div></div>
+    <div class="decision-item"><div class="dec-num">7</div><div><p>Definição do rito de acompanhamento executivo (frequência e participantes)</p></div></div>
+    <div class="decision-item"><div class="dec-num">8</div><div><p>Aprovação do tratamento diferenciado para processos complexos e integrações</p></div></div>
+  </div>
+
+  <div class="sec-header">
+    <span class="sec-label">// Encaminhamentos imediatos</span>
+    <h2>Próximos Passos com Prazo</h2>
+  </div>
+
+  <div class="action-table">
+    <div class="action-row"><div class="action-deadline">Até 5 dias</div><p>Extrair base dos 700 serviços cadastrados por órgão</p></div>
+    <div class="action-row"><div class="action-deadline">Até 7 dias</div><p>Validar e aprovar matriz de priorização de secretarias</p></div>
+    <div class="action-row"><div class="action-deadline">Até 10 dias</div><p>Selecionar secretarias candidatas com critério objetivo</p></div>
+    <div class="action-row"><div class="action-deadline">Até 15 dias</div><p>Definir lista de 20 a 30 serviços/processos candidatos</p></div>
+    <div class="action-row"><div class="action-deadline">Até 20 dias</div><p>Criar kit mínimo GEPRON de levantamento e validação</p></div>
+    <div class="action-row"><div class="action-deadline">Até 30 dias</div><p>Fechar e formalizar primeira onda de implantação</p></div>
+    <div class="action-row"><div class="action-deadline">Até 60 dias</div><p>Concluir mapeamento e validação dos processos priorizados</p></div>
+    <div class="action-row"><div class="action-deadline">Até 90 dias</div><p>Concluir parametrização e testes no Digitize</p></div>
+    <div class="action-row"><div class="action-deadline">Até 120 dias</div><p>Implantar processos selecionados e apresentar resultados</p></div>
+  </div>
+</section>
+
+<footer>
+  Plataforma Digital do Governo da Paraíba &nbsp;·&nbsp; Proposta de Direcionamento — Implantação Fase 1 &nbsp;·&nbsp; 120 dias
+</footer>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+    window.scrollTo({ top: document.querySelector('.nav-bar').offsetTop - 1, behavior: 'smooth' });
+  }
+
+  function toggleActor(card) {
+    const wasOpen = card.classList.contains('open');
+    document.querySelectorAll('.actor-card').forEach(c => c.classList.remove('open'));
+    if (!wasOpen) card.classList.add('open');
+  }
+</script>
+</body>
+</html>
