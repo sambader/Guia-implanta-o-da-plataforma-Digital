@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Implantação — Plataforma Digital Gov. Paraíba</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pb-blue: #0A2F6B;
+    --pb-teal: #00A896;
+    --pb-gold: #F5A623;
+    --pb-light: #E8F4F8;
+    --pb-dark: #05152F;
+    --pb-mid: #1B4F8A;
+    --pb-soft: #D1E8F0;
+    --text-main: #0D1B2A;
+    --text-muted: #4A6A8A;
+    --card-bg: #FFFFFF;
+    --border: #C5DCE8;
+    --accent: #00C4A7;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: #F0F6FA;
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, var(--pb-dark) 0%, var(--pb-blue) 55%, var(--pb-mid) 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 80px 40px 100px;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(0,168,150,.25) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(245,166,35,.12) 0%, transparent 55%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(0,196,167,.18);
+    border: 1px solid rgba(0,196,167,.4);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    position: relative;
+    max-width: 820px;
+    margin: 0 auto 20px;
+  }
+  .hero h1 span { color: var(--pb-gold); }
+  .hero p {
+    color: rgba(255,255,255,.72);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    position: relative;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    padding: 18px 28px;
+    min-width: 140px;
+  }
+  .stat-pill .num {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--pb-gold);
+    line-height: 1;
+  }
+  .stat-pill .lbl {
+    display: block;
+    font-size: .78rem;
+    color: rgba(255,255,255,.65);
+    margin-top: 6px;
+    font-weight: 400;
+  }
+
+  /* ─── NAV TABS ─── */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    background: none;
+    border: none;
+    font-family: 'Sora', sans-serif;
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 16px 18px;
+    white-space: nowrap;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color .2s, border-color .2s;
+  }
+  .nav-tab:hover { color: var(--pb-blue); }
+  .nav-tab.active { color: var(--pb-blue); border-bottom-color: var(--pb-teal); }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    display: none;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    animation: fadeUp .4s ease both;
+  }
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .sec-header {
+    margin-bottom: 40px;
+  }
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--pb-teal);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .sec-header h2 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--pb-dark);
+    line-height: 1.2;
+  }
+  .sec-header p {
+    color: var(--text-muted);
+    margin-top: 12px;
+    font-size: .97rem;
+    line-height: 1.7;
+    max-width: 660px;
+  }
+
+  /* ─── CARDS GRID ─── */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: box-shadow .25s, transform .25s;
+  }
+  .card:hover {
+    box-shadow: 0 8px 32px rgba(10,47,107,.10);
+    transform: translateY(-3px);
+  }
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+  }
+  .icon-blue  { background: #E8F0FA; }
+  .icon-teal  { background: #E0F7F4; }
+  .icon-gold  { background: #FEF6E4; }
+  .icon-green { background: #E8F7EE; }
+  .icon-red   { background: #FDE8E8; }
+
+  .card h3 { font-size: 1.05rem; font-weight: 700; color: var(--pb-dark); margin-bottom: 10px; }
+  .card p  { font-size: .875rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* ─── TIMELINE ─── */
+  .timeline { position: relative; padding-left: 36px; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 14px; top: 0; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 36px;
+    padding: 24px 28px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -29px; top: 28px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--pb-teal);
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px var(--pb-teal);
+  }
+  .tl-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .badge-1 { background: #E0F7F4; color: #007A6E; }
+  .badge-2 { background: #E8F0FA; color: var(--pb-blue); }
+  .badge-3 { background: #FEF6E4; color: #B87A00; }
+  .badge-4 { background: #E8F7EE; color: #1A7A40; }
+
+  .tl-item h3 { font-size: 1.1rem; font-weight: 700; color: var(--pb-dark); margin-bottom: 8px; }
+  .tl-item p  { font-size: .875rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 14px; }
+
+  .tl-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .meta-tag {
+    font-size: .75rem;
+    padding: 4px 10px;
+    background: var(--pb-light);
+    color: var(--pb-blue);
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  /* ─── LIST DELIVERABLES ─── */
+  .deliver-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .deliver-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: .875rem; color: var(--text-muted); line-height: 1.5;
+  }
+  .deliver-list li::before {
+    content: '✓';
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    background: var(--pb-teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .65rem;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  /* ─── TABLE ─── */
+  .resp-table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: .845rem; }
+  thead { background: var(--pb-blue); color: #fff; }
+  thead th { padding: 14px 18px; text-align: left; font-weight: 600; letter-spacing: .02em; }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td { padding: 13px 18px; color: var(--text-muted); vertical-align: top; }
+  tbody tr:nth-child(even) { background: #F7FBFD; }
+  .td-lead { color: var(--pb-dark); font-weight: 600; }
+  .role-badge {
+    display: inline-block; font-size: .72rem; padding: 2px 8px;
+    border-radius: 6px; font-weight: 600; white-space: nowrap;
+  }
+  .role-a { background: #FFE8A0; color: #7A5000; }
+  .role-l { background: #C5E8FF; color: #0050A0; }
+  .role-r { background: #D4F7E8; color: #006630; }
+  .role-p { background: #F0E0FF; color: #5500A0; }
+  .role-i { background: #F0F0F0; color: #555; }
+
+  /* ─── RISK ─── */
+  .risk-grid { display: flex; flex-direction: column; gap: 14px; }
+  .risk-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left-width: 5px;
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+  }
+  .risk-high  { border-left-color: #E53E3E; }
+  .risk-med   { border-left-color: var(--pb-gold); }
+  .risk-low   { border-left-color: var(--pb-teal); }
+  .risk-item h4 { font-size: .92rem; font-weight: 700; color: var(--pb-dark); margin-bottom: 4px; }
+  .risk-item p  { font-size: .8rem; color: var(--text-muted); }
+  .risk-pill {
+    font-size: .72rem; font-weight: 700; padding: 4px 10px;
+    border-radius: 20px; white-space: nowrap; text-align: center;
+  }
+  .imp-alto  { background: #FDE8E8; color: #C53030; }
+  .imp-med   { background: #FEF6E4; color: #B07A00; }
+  .prob-alta { background: #FFE8E8; color: #C53030; }
+  .prob-med  { background: #FFF3CD; color: #856404; }
+
+  /* ─── PRIORITY MATRIX ─── */
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .matrix-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .matrix-card h4 { font-size: .95rem; font-weight: 700; color: var(--pb-dark); margin-bottom: 6px; }
+  .matrix-card .weight {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .8rem; color: var(--pb-teal); font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .matrix-card p { font-size: .83rem; color: var(--text-muted); line-height: 1.6; }
+  .criteria-bar {
+    height: 6px; border-radius: 3px;
+    background: linear-gradient(90deg, var(--pb-teal), var(--pb-blue));
+    margin-top: 12px; border-radius: 3px;
+  }
+
+  /* ─── ACTORS ─── */
+  .actor-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    cursor: pointer;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .actor-card:hover { box-shadow: 0 6px 24px rgba(10,47,107,.09); transform: translateY(-2px); }
+  .actor-card.open .actor-body { display: block; }
+  .actor-head { display: flex; align-items: center; gap: 16px; }
+  .actor-avatar {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .actor-head h3 { font-size: 1rem; font-weight: 700; color: var(--pb-dark); margin-bottom: 4px; }
+  .actor-head p  { font-size: .8rem; color: var(--text-muted); }
+  .actor-arrow { margin-left: auto; font-size: .9rem; color: var(--text-muted); transition: transform .25s; }
+  .actor-card.open .actor-arrow { transform: rotate(90deg); }
+  .actor-body { display: none; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .actor-body ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .actor-body li {
+    display: flex; gap: 8px; font-size: .845rem; color: var(--text-muted); line-height: 1.5;
+  }
+  .actor-body li::before { content: '→'; color: var(--pb-teal); font-weight: 700; flex-shrink: 0; }
+
+  /* ─── GREEN / RED BOXES ─── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width:600px) { .two-col { grid-template-columns: 1fr; } }
+  .do-box {
+    background: #E9FBF4; border: 1px solid #9FE3C5; border-radius: 14px; padding: 24px;
+  }
+  .dont-box {
+    background: #FDE8E8; border: 1px solid #F5AAAA; border-radius: 14px; padding: 24px;
+  }
+  .do-box h3, .dont-box h3 { font-size: 1rem; font-weight: 700; margin-bottom: 14px; }
+  .do-box h3   { color: #166A3A; }
+  .dont-box h3 { color: #9B1C1C; }
+  .do-box ul, .dont-box ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .do-box li, .dont-box li { font-size: .845rem; line-height: 1.55; display: flex; gap: 8px; }
+  .do-box li::before   { content: '✓'; color: #1A7A40; font-weight: 700; flex-shrink: 0; }
+  .dont-box li::before { content: '✕'; color: #C53030; font-weight: 700; flex-shrink: 0; }
+
+  /* ─── DECISION BOX ─── */
+  .decision-list { display: flex; flex-direction: column; gap: 12px; }
+  .decision-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .dec-num {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    background: var(--pb-blue);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .8rem; font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .decision-item p { font-size: .88rem; color: var(--text-muted); line-height: 1.6; margin-top: 4px; }
+
+  /* ─── URGENT ACTIONS ─── */
+  .action-table { display: flex; flex-direction: column; gap: 10px; }
+  .action-row {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .action-deadline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem; font-weight: 700;
+    color: var(--pb-teal);
+    white-space: nowrap; min-width: 90px;
+    background: #E0F7F4;
+    padding: 4px 10px; border-radius: 8px; text-align: center;
+  }
+  .action-row p { font-size: .875rem; color: var(--text-muted); }
+
+  /* ─── MESSAGE HERO ─── */
+  .msg-box {
+    background: linear-gradient(135deg, var(--pb-blue) 0%, var(--pb-mid) 100%);
+    border-radius: 20px; padding: 48px 44px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .msg-box::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(0,196,167,.2), transparent 60%);
+  }
+  .msg-box p {
+    font-size: 1.1rem; font-weight: 300; color: rgba(255,255,255,.85);
+    line-height: 1.8; max-width: 780px; margin: 0 auto;
+    position: relative; font-style: italic;
+  }
+  .msg-box p strong { font-weight: 700; color: var(--pb-gold); font-style: normal; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center; padding: 40px 24px;
+    font-size: .8rem; color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    background: #fff;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width: 700px) {
+    .hero { padding: 60px 24px 80px; }
+    .risk-item { grid-template-columns: 1fr; }
+    .action-row { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-tag">Governo do Estado da Paraíba</div>
+  <h1>Guia de Implantação da<br><span>Plataforma Digital</span></h1>
+  <p>Visão executiva e operacional dos próximos 120 dias — estratégia por ondas, governança estruturada e entrega prática de resultados.</p>
+  <div class="hero-stats">
+    <div class="stat-pill"><span class="num">120</span><span class="lbl">Dias de execução</span></div>
+    <div class="stat-pill"><span class="num">3–5</span><span class="lbl">Secretarias prioritárias</span></div>
+    <div class="stat-pill"><span class="num">10–20</span><span class="lbl">Processos no Digitize</span></div>
+    <div class="stat-pill"><span class="num">700+</span><span class="lbl">Serviços cadastrados</span></div>
+  </div>
+</header>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav-bar">
+  <button class="nav-tab active" onclick="showSection('visao')">🗺 Visão Geral</button>
+  <button class="nav-tab" onclick="showSection('fases')">📅 Fases do Projeto</button>
+  <button class="nav-tab" onclick="showSection('atores')">👥 Atores & Papéis</button>
+  <button class="nav-tab" onclick="showSection('priorizacao')">🎯 Priorização</button>
+  <button class="nav-tab" onclick="showSection('digitize')">⚙️ Uso do Digitize</button>
+  <button class="nav-tab" onclick="showSection('riscos')">⚠️ Riscos</button>
+  <button class="nav-tab" onclick="showSection('governanca')">📋 Governança</button>
+  <button class="nav-tab" onclick="showSection('decisoes')">✅ Decisões & Ações</button>
+</nav>
+
+<!-- ═══ VISÃO GERAL ═══ -->
+<section id="visao" class="section active">
+  <div class="sec-header">
+    <span class="sec-label">// Ponto de partida</span>
+    <h2>Estratégia dos 120 Dias</h2>
+    <p>A diretriz central é implantar resultados rápidos com governança mínima estruturada, priorizando processos simples, estratégicos e aderentes ao Digitize.</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:36px">
+    <div class="card">
+      <div class="card-icon icon-blue">🎯</div>
+      <h3>Objetivo Central</h3>
+      <p>Implantar processos reais funcionando no Digitize, utilizando critérios objetivos de priorização, governança formal e validação de regras de negócio.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-teal">🌊</div>
+      <h3>Abordagem por Ondas</h3>
+      <p>Implantação gradual começando por 3 a 5 secretarias e 10 a 20 processos de maior impacto e menor complexidade — resultado rápido sem comprometer qualidade.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-gold">🗂️</div>
+      <h3>Ponto de Partida</h3>
+      <p>Os 700+ serviços da Carta de Serviços são o insumo inicial, não o produto final. Cada serviço exige triagem, mapeamento e validação antes de entrar no Digitize.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-green">⚖️</div>
+      <h3>Dois Riscos a Evitar</h3>
+      <p><strong>Planejamento excessivo</strong> sem entrega prática compromete a expectativa da alta gestão. <strong>Velocidade sem critério</strong> gera retrabalho e perda de confiança na plataforma.</p>
+    </div>
+  </div>
+
+  <div class="sec-header" style="margin-top:48px">
+    <span class="sec-label">// Jornada do serviço</span>
+    <h2>Do Cadastro ao Processo Digital</h2>
+    <p>Todo serviço percorre uma jornada obrigatória antes de ser implantado no Digitize.</p>
+  </div>
+
+  <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px;overflow-x:auto;">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;min-width:600px">
+      <div style="background:var(--pb-light);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:var(--pb-blue);min-width:110px">📄 Carta de<br>Serviços</div>
+      <div style="color:var(--pb-teal);font-size:1.4rem;font-weight:700">→</div>
+      <div style="background:var(--pb-light);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:var(--pb-blue);min-width:110px">🔍 Revisão &<br>Qualificação</div>
+      <div style="color:var(--pb-teal);font-size:1.4rem;font-weight:700">→</div>
+      <div style="background:var(--pb-light);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:var(--pb-blue);min-width:110px">🗂 Triagem &<br>Priorização</div>
+      <div style="color:var(--pb-teal);font-size:1.4rem;font-weight:700">→</div>
+      <div style="background:var(--pb-light);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:var(--pb-blue);min-width:110px">🗺 Mapeamento<br>do Processo</div>
+      <div style="color:var(--pb-teal);font-size:1.4rem;font-weight:700">→</div>
+      <div style="background:var(--pb-light);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:var(--pb-blue);min-width:110px">📐 Regras de<br>Negócio</div>
+      <div style="color:var(--pb-teal);font-size:1.4rem;font-weight:700">→</div>
+      <div style="background:var(--pb-light);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:var(--pb-blue);min-width:110px">⚙️ Parametrização<br>no Digitize</div>
+      <div style="color:var(--pb-teal);font-size:1.4rem;font-weight:700">→</div>
+      <div style="background:var(--pb-light);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:var(--pb-blue);min-width:110px">🧪 Teste</div>
+      <div style="color:var(--pb-teal);font-size:1.4rem;font-weight:700">→</div>
+      <div style="background:linear-gradient(135deg,var(--pb-blue),var(--pb-teal));border-radius:10px;padding:12px 16px;text-align:center;font-size:.82rem;font-weight:700;color:#fff;min-width:110px">🚀 Implantação<br>Assistida</div>
+    </div>
+  </div>
+
+  <div class="sec-header" style="margin-top:48px">
+    <span class="sec-label">// Metas de referência</span>
+    <h2>Resultados Esperados</h2>
+  </div>
+
+  <div class="resp-table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th>Meta para 120 dias</th></tr></thead>
+      <tbody>
+        <tr><td class="td-lead">Secretarias priorizadas</td><td>3 a 5</td></tr>
+        <tr><td class="td-lead">Serviços triados da Carta</td><td>50 a 80</td></tr>
+        <tr><td class="td-lead">Serviços selecionados para mapeamento</td><td>20 a 30</td></tr>
+        <tr><td class="td-lead">Processos implantados no Digitize</td><td>10 a 20</td></tr>
+        <tr><td class="td-lead">Processo piloto com integração</td><td>1 (se viável tecnicamente)</td></tr>
+        <tr><td class="td-lead">Kit metodológico GEPRON</td><td>1 kit mínimo implantado</td></tr>
+        <tr><td class="td-lead">Matriz de priorização</td><td>1 matriz validada</td></tr>
+        <tr><td class="td-lead">Ritos de governança</td><td>Implantados e em funcionamento</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="msg-box" style="margin-top:40px">
+    <p><strong>Mensagem central:</strong> A Plataforma Digital já possui base ampla de serviços cadastrados, mas o sucesso depende de transformar esses serviços em processos digitais operacionais — com priorização, governança, mapeamento, validação e aderência ao Digitize. A implantação por ondas garante entrega rápida sem comprometer qualidade operacional.</p>
+  </div>
+</section>
+
+<!-- ═══ FASES ═══ -->
+<section id="fases" class="section">
+  <div class="sec-header">
+    <span class="sec-label">// Cronograma</span>
+    <h2>As 4 Fases de Execução</h2>
+    <p>O projeto é dividido em quatro fases de 30 dias cada, com objetivos, ações e entregáveis bem definidos.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <span class="tl-badge badge-1">Dias 1–30</span>
+      <h3>Fase 1 — Organização, Priorização e Definição da 1ª Onda</h3>
+      <p>Criar a base mínima de governança, metodologia, priorização e seleção das secretarias e processos candidatos à implantação.</p>
+      <div class="tl-meta">
+        <span class="meta-tag">Governança / Coordenação</span>
+        <span class="meta-tag">Alta Gestão</span>
+        <span class="meta-tag">GEPRON</span>
+        <span class="meta-tag">GESED</span>
+      </div>
+      <ul class="deliver-list" style="margin-top:18px">
+        <li>Lista de secretarias priorizadas com matriz aplicada</li>
+        <li>Lista inicial de 20–30 serviços/processos candidatos</li>
+        <li>Matriz de responsabilidades formalizada</li>
+        <li>Modelo mínimo de levantamento e validação de processo</li>
+        <li>Cronograma executivo dos 120 dias</li>
+        <li>Ritos de acompanhamento definidos e agendados</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-badge badge-2">Dias 31–60</span>
+      <h3>Fase 2 — Mapeamento, Validação e Desenho dos Processos</h3>
+      <p>Transformar serviços priorizados em processos operacionais minimamente mapeados e validados — AS IS e TO BE.</p>
+      <div class="tl-meta">
+        <span class="meta-tag">GEPRON</span>
+        <span class="meta-tag">GESED</span>
+        <span class="meta-tag">Órgãos</span>
+        <span class="meta-tag">Contratada</span>
+      </div>
+      <ul class="deliver-list" style="margin-top:18px">
+        <li>Processos mapeados em versão simplificada (AS IS / TO BE)</li>
+        <li>Regras de negócio validadas com os órgãos</li>
+        <li>Lista de processos aptos ao Digitize</li>
+        <li>Lista de processos que dependem de ajuste</li>
+        <li>Backlog priorizado para parametrização</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-badge badge-3">Dias 61–90</span>
+      <h3>Fase 3 — Parametrização, Testes e Ajustes</h3>
+      <p>Parametrizar os processos priorizados no Digitize, realizar testes operacionais e corrigir inconsistências antes da implantação.</p>
+      <div class="tl-meta">
+        <span class="meta-tag">Contratada</span>
+        <span class="meta-tag">GEPRON</span>
+        <span class="meta-tag">Órgãos</span>
+        <span class="meta-tag">Governança</span>
+      </div>
+      <ul class="deliver-list" style="margin-top:18px">
+        <li>Processos configurados e testados no Digitize</li>
+        <li>Evidências de teste documentadas</li>
+        <li>Lista de ajustes realizados e pendências críticas</li>
+        <li>Relatório de aderência operacional</li>
+        <li>Decisão sobre piloto de integração</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-badge badge-4">Dias 91–120</span>
+      <h3>Fase 4 — Implantação Assistida e Preparação do Lançamento</h3>
+      <p>Implantar os processos selecionados, capacitar pontos focais e preparar evidências de resultado para a alta gestão.</p>
+      <div class="tl-meta">
+        <span class="meta-tag">Contratada</span>
+        <span class="meta-tag">GEPRON</span>
+        <span class="meta-tag">GESED</span>
+        <span class="meta-tag">Alta Gestão</span>
+      </div>
+      <ul class="deliver-list" style="margin-top:18px">
+        <li>10 a 20 processos funcionando no Digitize</li>
+        <li>3 a 5 secretarias com implantação inicial operacional</li>
+        <li>Pontos focais capacitados nos órgãos</li>
+        <li>Relatório executivo de implantação</li>
+        <li>Plano da próxima onda de expansão definido</li>
+        <li>Evidências para apresentação do lançamento</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ATORES ═══ -->
+<section id="atores" class="section">
+  <div class="sec-header">
+    <span class="sec-label">// Responsabilidades</span>
+    <h2>Atores Institucionais</h2>
+    <p>Clique em cada ator para ver suas atribuições detalhadas no projeto.</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:40px" id="actors-grid">
+    <div class="actor-card" onclick="toggleActor(this)">
+      <div class="actor-head">
+        <div class="actor-avatar icon-gold">🏛️</div>
+        <div><h3>Alta Gestão</h3><p>Patrocínio institucional e decisões estratégicas</p></div>
+        <span class="actor-arrow">▶</span>
+      </div>
+      <div class="actor-body">
+        <ul>
+          <li>Aprovar secretarias prioritárias e critérios de priorização</li>
+          <li>Resolver conflitos de agenda e prioridade entre órgãos</li>
+          <li>Garantir mobilização institucional dos órgãos selecionados</li>
+          <li>Validar o escopo mínimo do lançamento em 120 dias</li>
+          <li>Acompanhar resultados executivos quinzenalmente</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="actor-card" onclick="toggleActor(this)">
+      <div class="actor-head">
+        <div class="actor-avatar icon-blue">📊</div>
+        <div><h3>Governança / Coordenação</h3><p>Ritos, responsabilidades e acompanhamento</p></div>
+        <span class="actor-arrow">▶</span>
+      </div>
+      <div class="actor-body">
+        <ul>
+          <li>Estruturar o modelo de governança dos 120 dias</li>
+          <li>Organizar reuniões executivas e operacionais</li>
+          <li>Manter matriz de responsabilidade atualizada</li>
+          <li>Acompanhar riscos, pendências e decisões críticas</li>
+          <li>Reportar evolução à alta gestão semanalmente</li>
+          <li>Garantir alinhamento entre GEPRON, GESED, órgãos e contratada</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="actor-card" onclick="toggleActor(this)">
+      <div class="actor-head">
+        <div class="actor-avatar icon-teal">🗺️</div>
+        <div><h3>GEPRON</h3><p>Processos, regras de negócio e aderência operacional</p></div>
+        <span class="actor-arrow">▶</span>
+      </div>
+      <div class="actor-body">
+        <ul>
+          <li>Definir metodologia mínima de levantamento e mapeamento</li>
+          <li>Apoiar a triagem dos serviços que poderão virar processos</li>
+          <li>Classificar complexidade dos processos selecionados</li>
+          <li>Validar fluxos propostos pelos órgãos</li>
+          <li>Revisar e validar tecnicamente as regras de negócio</li>
+          <li>Avaliar aderência do processo ao Digitize</li>
+          <li>Orientar padronização de processos nos órgãos</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="actor-card" onclick="toggleActor(this)">
+      <div class="actor-head">
+        <div class="actor-avatar icon-green">📋</div>
+        <div><h3>GESED</h3><p>Carta de Serviços e jornada do cidadão</p></div>
+        <span class="actor-arrow">▶</span>
+      </div>
+      <div class="actor-body">
+        <ul>
+          <li>Revisar serviços cadastrados na Carta de Serviços</li>
+          <li>Atualizar e padronizar linguagem, requisitos e canais</li>
+          <li>Identificar serviços com potencial de digitalização</li>
+          <li>Apoiar a organização da jornada do cidadão</li>
+          <li>Alinhar a Carta de Serviços com os processos priorizados</li>
+          <li>Atuar antes ou em paralelo ao mapeamento da GEPRON</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="actor-card" onclick="toggleActor(this)">
+      <div class="actor-head">
+        <div class="actor-avatar icon-blue">🏢</div>
+        <div><h3>Órgãos e Secretarias</h3><p>Conhecimento do processo real e operação</p></div>
+        <span class="actor-arrow">▶</span>
+      </div>
+      <div class="actor-body">
+        <ul>
+          <li>Indicar ponto focal para acompanhar a implantação</li>
+          <li>Validar dados da Carta de Serviços do órgão</li>
+          <li>Informar o fluxo atual do serviço (AS IS)</li>
+          <li>Validar regras de negócio com o órgão</li>
+          <li>Participar dos testes operacionais no Digitize</li>
+          <li>Assumir a operação do processo digital após implantação</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="actor-card" onclick="toggleActor(this)">
+      <div class="actor-head">
+        <div class="actor-avatar icon-red">⚙️</div>
+        <div><h3>Contratada</h3><p>Configuração técnica, suporte e evolução do Digitize</p></div>
+        <span class="actor-arrow">▶</span>
+      </div>
+      <div class="actor-body">
+        <ul>
+          <li>Parametrizar processos priorizados no Digitize</li>
+          <li>Apoiar testes e validações técnicas</li>
+          <li>Informar limitações técnicas da plataforma</li>
+          <li>Propor alternativas de configuração quando necessário</li>
+          <li>Apoiar o piloto de integração</li>
+          <li>Corrigir falhas identificadas nos testes</li>
+          <li>Documentar limitações e dependências técnicas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-header" style="margin-top:16px">
+    <span class="sec-label">// Matriz RACI</span>
+    <h2>Responsabilidades por Atividade</h2>
+  </div>
+
+  <div class="resp-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Atividade</th>
+          <th>Alta Gestão</th>
+          <th>Governança</th>
+          <th>GEPRON</th>
+          <th>GESED</th>
+          <th>Órgão</th>
+          <th>Contratada</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-lead">Definir secretarias prioritárias</td>
+          <td><span class="role-badge role-a">Aprova</span></td>
+          <td><span class="role-badge role-l">Coordena</span></td>
+          <td><span class="role-badge role-r">Recomenda</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+          <td><span class="role-badge role-p">Participa</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+        </tr>
+        <tr>
+          <td class="td-lead">Revisar Carta de Serviços</td>
+          <td><span class="role-badge role-i">Acompanha</span></td>
+          <td><span class="role-badge role-i">Monitora</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+          <td><span class="role-badge role-l">Lidera</span></td>
+          <td><span class="role-badge role-a">Valida</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+        </tr>
+        <tr>
+          <td class="td-lead">Priorizar processos</td>
+          <td><span class="role-badge role-a">Aprova</span></td>
+          <td><span class="role-badge role-l">Coordena</span></td>
+          <td><span class="role-badge role-l">Lidera tec.</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+          <td><span class="role-badge role-p">Participa</span></td>
+          <td><span class="role-badge role-r">Informa</span></td>
+        </tr>
+        <tr>
+          <td class="td-lead">Mapear processos</td>
+          <td><span class="role-badge role-i">Acompanha</span></td>
+          <td><span class="role-badge role-i">Monitora</span></td>
+          <td><span class="role-badge role-l">Lidera</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+          <td><span class="role-badge role-a">Executa/val.</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+        </tr>
+        <tr>
+          <td class="td-lead">Parametrizar no Digitize</td>
+          <td><span class="role-badge role-i">Acompanha</span></td>
+          <td><span class="role-badge role-i">Monitora</span></td>
+          <td><span class="role-badge role-a">Val. aderência</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+          <td><span class="role-badge role-p">Testa</span></td>
+          <td><span class="role-badge role-l">Lidera</span></td>
+        </tr>
+        <tr>
+          <td class="td-lead">Autorizar implantação</td>
+          <td><span class="role-badge role-a">Aprova</span></td>
+          <td><span class="role-badge role-l">Coordena</span></td>
+          <td><span class="role-badge role-r">Recomenda</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+          <td><span class="role-badge role-a">Valida</span></td>
+          <td><span class="role-badge role-i">Apoia</span></td>
+        </tr>
+        <tr>
+          <td class="td-lead">Acompanhar riscos</td>
+          <td><span class="role-badge role-i">Acompanha</span></td>
+          <td><span class="role-badge role-l">Lidera</span></td>
+          <td><span class="role-badge role-r">Informa</span></td>
+          <td><span class="role-badge role-r">Informa</span></td>
+          <td><span class="role-badge role-r">Informa</span></td>
+          <td><span class="role-badge role-r">Informa</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ PRIORIZAÇÃO ═══ -->
+<section id="priorizacao" class="section">
+  <div class="sec-header">
+    <span class="sec-label">// Critérios objetivos</span>
+    <h2>Como Priorizar Secretarias e Processos</h2>
+    <p>Duas matrizes de priorização garantem escolhas objetivas — uma para selecionar secretarias, outra para selecionar processos dentro delas.</p>
+  </div>
+
+  <h3 style="font-size:1.1rem;color:var(--pb-dark);margin-bottom:20px;">1. Matriz de Priorização de Secretarias</h3>
+  <div class="matrix-grid" style="margin-bottom:40px">
+    <div class="matrix-card">
+      <h4>Impacto no cidadão</h4>
+      <div class="weight">Peso: 25%</div>
+      <p>A secretaria possui serviços de grande relevância para a população paraibana?</p>
+      <div class="criteria-bar" style="width:100%"></div>
+    </div>
+    <div class="matrix-card">
+      <h4>Volume de atendimento</h4>
+      <div class="weight">Peso: 20%</div>
+      <p>Existe alta demanda ou recorrência de solicitações nos serviços do órgão?</p>
+      <div class="criteria-bar" style="width:80%"></div>
+    </div>
+    <div class="matrix-card">
+      <h4>Maturidade institucional</h4>
+      <div class="weight">Peso: 15%</div>
+      <p>O órgão possui equipe disponível, ponto focal e capacidade de validação?</p>
+      <div class="criteria-bar" style="width:60%"></div>
+    </div>
+    <div class="matrix-card">
+      <h4>Aderência ao Digitize</h4>
+      <div class="weight">Peso: 15%</div>
+      <p>Os serviços podem ser operacionalizados com os recursos atuais do Digitize?</p>
+      <div class="criteria-bar" style="width:60%"></div>
+    </div>
+    <div class="matrix-card">
+      <h4>Visibilidade estratégica</h4>
+      <div class="weight">Peso: 10%</div>
+      <p>A entrega gera valor institucional relevante para o lançamento da plataforma?</p>
+      <div class="criteria-bar" style="width:40%"></div>
+    </div>
+    <div class="matrix-card">
+      <h4>Qualidade da Carta de Serviços</h4>
+      <div class="weight">Peso: 10%</div>
+      <p>Os serviços já estão minimamente cadastrados e são rapidamente revisáveis?</p>
+      <div class="criteria-bar" style="width:40%"></div>
+    </div>
+    <div class="matrix-card">
+      <h4>Risco de implantação</h4>
+      <div class="weight">Peso: 5%</div>
+      <p>O órgão apresenta baixo risco político, técnico e operacional?</p>
+      <div class="criteria-bar" style="width:20%"></div>
+    </div>
+  </div>
+
+  <div style="background:#E0F7F4;border:1px solid #9FE3C5;border-radius:14px;padding:20px 24px;margin-bottom:40px">
+    <p style="font-size:.88rem;color:#0A5A50;line-height:1.6"><strong>Escala de notas:</strong> 1 = Baixa aderência &nbsp;|&nbsp; 2 = Aderência limitada &nbsp;|&nbsp; 3 = Aderência média &nbsp;|&nbsp; 4 = Boa aderência &nbsp;|&nbsp; 5 = Alta aderência. A pontuação final orienta a seleção das 3 a 5 secretarias iniciais.</p>
+  </div>
+
+  <h3 style="font-size:1.1rem;color:var(--pb-dark);margin-bottom:20px;">2. Matriz de Priorização de Processos</h3>
+  <div class="resp-table-wrap" style="margin-bottom:24px">
+    <table>
+      <thead><tr><th>Critério</th><th>Peso</th><th>Orientação</th></tr></thead>
+      <tbody>
+        <tr><td class="td-lead">Impacto direto no cidadão</td><td>20%</td><td>Priorizar serviços percebidos pelo cidadão</td></tr>
+        <tr><td class="td-lead">Simplicidade do fluxo</td><td>20%</td><td>Priorizar processos lineares e menos complexos</td></tr>
+        <tr><td class="td-lead">Aderência ao Digitize</td><td>20%</td><td>Priorizar processos compatíveis com funcionalidades atuais</td></tr>
+        <tr><td class="td-lead">Volume de demanda</td><td>15%</td><td>Priorizar serviços com maior recorrência</td></tr>
+        <tr><td class="td-lead">Necessidade de integração</td><td>10%</td><td>Quanto menor a dependência de integração, melhor para 1ª onda</td></tr>
+        <tr><td class="td-lead">Maturidade da informação</td><td>10%</td><td>Priorizar serviços com dados mais completos disponíveis</td></tr>
+        <tr><td class="td-lead">Risco operacional</td><td>5%</td><td>Priorizar menor risco de falha no lançamento</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="resp-table-wrap">
+    <table>
+      <thead><tr><th>Pontuação</th><th>Classificação</th><th>Direcionamento</th></tr></thead>
+      <tbody>
+        <tr><td class="td-lead">80 a 100</td><td><span class="role-badge role-l">Prioridade Alta</span></td><td>Candidato à implantação nos 120 dias</td></tr>
+        <tr><td class="td-lead">60 a 79</td><td><span class="role-badge role-a">Prioridade Média</span></td><td>Candidato à segunda onda ou implantação assistida</td></tr>
+        <tr><td class="td-lead">40 a 59</td><td><span class="role-badge role-p">Prioridade Baixa</span></td><td>Requer amadurecimento antes da implantação</td></tr>
+        <tr><td class="td-lead">Abaixo de 40</td><td><span class="role-badge role-i">Não recomendado</span></td><td>Manter no backlog para análise futura</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ DIGITIZE ═══ -->
+<section id="digitize" class="section">
+  <div class="sec-header">
+    <span class="sec-label">// Uso da plataforma</span>
+    <h2>O Que Implantar no Digitize</h2>
+    <p>O Digitize tem maturidade para processos específicos. A seleção correta do que implantar primeiro é decisiva para o sucesso da primeira onda.</p>
+  </div>
+
+  <div class="two-col" style="margin-bottom:40px">
+    <div class="do-box">
+      <h3>✅ Recomendado para a 1ª Onda</h3>
+      <ul>
+        <li>Tramitação linear com etapas bem definidas</li>
+        <li>Fluxo simples ou moderado sem muitas ramificações</li>
+        <li>Formulário eletrônico com envio de anexos</li>
+        <li>Etapas de análise e aprovação sequencial</li>
+        <li>Baixa dependência de integração externa</li>
+        <li>Regra de negócio clara e validada pelo órgão</li>
+        <li>Solicitação com formulário + envio de documentos</li>
+        <li>Análise interna + aprovação simples + emissão de resposta</li>
+        <li>Acompanhamento pelo cidadão via portal</li>
+      </ul>
+    </div>
+    <div class="dont-box">
+      <h3>❌ Evitar na 1ª Onda</h3>
+      <ul>
+        <li>Alta complexidade decisória com muitas exceções</li>
+        <li>Múltiplos órgãos envolvidos no mesmo processo</li>
+        <li>Dependência crítica de integração ainda não testada</li>
+        <li>Automações avançadas ainda em desenvolvimento</li>
+        <li>Regras de negócio instáveis ou em revisão</li>
+        <li>Baixa clareza sobre responsáveis pela decisão</li>
+        <li>Alto risco de exposição pública em caso de falha</li>
+        <li>Processos com risco jurídico elevado</li>
+        <li>Processos sem ponto focal definido no órgão</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-header">
+    <span class="sec-label">// Integração</span>
+    <h2>Diretriz para Integrações</h2>
+  </div>
+
+  <div class="card" style="border-left: 4px solid var(--pb-gold)">
+    <div class="card-icon icon-gold">🔌</div>
+    <h3>Piloto Controlado de Integração</h3>
+    <p>Como ainda não existe um processo piloto de integração validado, recomenda-se selecionar <strong>apenas um processo piloto</strong>, preferencialmente de média complexidade e com baixo risco operacional, para testar a capacidade real do Digitize antes de ampliar esse tipo de implantação. Não iniciar com processos que dependam de integrações ainda não testadas.</p>
+  </div>
+
+  <div class="sec-header" style="margin-top:40px">
+    <span class="sec-label">// GEPRON</span>
+    <h2>Kit Mínimo Metodológico</h2>
+    <p>A GEPRON deve criar e aplicar estes instrumentos para os 120 dias.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-icon icon-blue">📝</div>
+      <h3>Formulário de Levantamento</h3>
+      <p>Nome, órgão, público-alvo, documentos, etapas, responsáveis, sistemas, regras de negócio, prazos, exceções e riscos.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-teal">📊</div>
+      <h3>Modelo de Complexidade</h3>
+      <p>Classificação: baixa, média, alta, dependente de integração, ou não recomendado para primeira onda.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-gold">⚖️</div>
+      <h3>Validação de Regra de Negócio</h3>
+      <p>Regra, responsável, impacto no fluxo, dependência legal, impacto no Digitize e status de aprovação.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-green">🗺️</div>
+      <h3>Fluxo AS IS / TO BE</h3>
+      <p>Como funciona hoje vs. como funcionará no Digitize, com mudanças necessárias e pontos de atenção.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-blue">✅</div>
+      <h3>Checklist "Pronto para Parametrizar"</h3>
+      <p>Serviço revisado, fluxo validado, regra aprovada, aderência confirmada, ponto focal definido e documentos prontos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RISCOS ═══ -->
+<section id="riscos" class="section">
+  <div class="sec-header">
+    <span class="sec-label">// Gestão de riscos</span>
+    <h2>Riscos Iniciais e Direcionamentos</h2>
+    <p>Monitorar semanalmente. Riscos críticos exigem resposta imediata da Governança e da Alta Gestão.</p>
+  </div>
+
+  <div class="risk-grid">
+    <div class="risk-item risk-high">
+      <div>
+        <h4>Confundir Carta de Serviços com processo pronto</h4>
+        <p>Direcionamento: Criar etapa obrigatória de triagem e mapeamento antes de qualquer parametrização.</p>
+      </div>
+      <span class="risk-pill imp-alto">Impacto Alto</span>
+      <span class="risk-pill prob-alta">Prob. Alta</span>
+    </div>
+    <div class="risk-item risk-high">
+      <div>
+        <h4>Escolha de secretarias sem critério objetivo</h4>
+        <p>Direcionamento: Aplicar matriz de priorização aprovada pela alta gestão antes de qualquer seleção.</p>
+      </div>
+      <span class="risk-pill imp-alto">Impacto Alto</span>
+      <span class="risk-pill prob-alta">Prob. Alta</span>
+    </div>
+    <div class="risk-item risk-high">
+      <div>
+        <h4>Pressão por entrega rápida comprometer qualidade</h4>
+        <p>Direcionamento: Implantar por ondas, com critérios claros de pronto/não pronto antes de avançar.</p>
+      </div>
+      <span class="risk-pill imp-alto">Impacto Alto</span>
+      <span class="risk-pill prob-alta">Prob. Alta</span>
+    </div>
+    <div class="risk-item risk-high">
+      <div>
+        <h4>Falta de metodologia da GEPRON</h4>
+        <p>Direcionamento: Criar kit mínimo de levantamento, mapeamento e validação nas primeiras semanas.</p>
+      </div>
+      <span class="risk-pill imp-alto">Impacto Alto</span>
+      <span class="risk-pill prob-alta">Prob. Alta</span>
+    </div>
+    <div class="risk-item risk-high">
+      <div>
+        <h4>Escolher processos complexos demais</h4>
+        <p>Direcionamento: Priorizar processos simples e aderentes ao Digitize usando a matriz de processos.</p>
+      </div>
+      <span class="risk-pill imp-alto">Impacto Alto</span>
+      <span class="risk-pill prob-med">Prob. Média</span>
+    </div>
+    <div class="risk-item risk-high">
+      <div>
+        <h4>Digitize não atender processos com integração</h4>
+        <p>Direcionamento: Realizar apenas um piloto de integração controlado antes de ampliar.</p>
+      </div>
+      <span class="risk-pill imp-alto">Impacto Alto</span>
+      <span class="risk-pill prob-med">Prob. Média</span>
+    </div>
+    <div class="risk-item risk-high">
+      <div>
+        <h4>Baixa participação dos órgãos</h4>
+        <p>Direcionamento: Exigir ponto focal formal e validação assinada em cada etapa.</p>
+      </div>
+      <span class="risk-pill imp-alto">Impacto Alto</span>
+      <span class="risk-pill prob-med">Prob. Média</span>
+    </div>
+    <div class="risk-item risk-med">
+      <div>
+        <h4>Sobreposição entre GESED e GEPRON</h4>
+        <p>Direcionamento: Formalizar matriz de responsabilidade com papéis distintos para cada área.</p>
+      </div>
+      <span class="risk-pill imp-med">Impacto Médio</span>
+      <span class="risk-pill prob-med">Prob. Média</span>
+    </div>
+    <div class="risk-item risk-med">
+      <div>
+        <h4>Falta de capacitação dos servidores</h4>
+        <p>Direcionamento: Prever capacitação mínima obrigatória antes da operação de cada processo.</p>
+      </div>
+      <span class="risk-pill imp-med">Impacto Médio</span>
+      <span class="risk-pill prob-med">Prob. Média</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GOVERNANÇA ═══ -->
+<section id="governanca" class="section">
+  <div class="sec-header">
+    <span class="sec-label">// Ritos e indicadores</span>
+    <h2>Modelo de Governança dos 120 Dias</h2>
+    <p>Ritos regulares garantem ritmo de decisão, acompanhamento e controle. Indicadores medem o que importa.</p>
+  </div>
+
+  <div class="resp-table-wrap" style="margin-bottom:40px">
+    <table>
+      <thead><tr><th>Rito</th><th>Frequência</th><th>Participantes</th><th>Objetivo</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="td-lead">Reunião executiva</td>
+          <td>Quinzenal</td>
+          <td>Alta Gestão, Governança, GEPRON, GESED</td>
+          <td>Decisão, priorização e remoção de impedimentos</td>
+        </tr>
+        <tr>
+          <td class="td-lead">Reunião operacional</td>
+          <td>Semanal</td>
+          <td>Governança, GEPRON, GESED, Contratada, Órgãos</td>
+          <td>Acompanhamento de atividades e pendências</td>
+        </tr>
+        <tr>
+          <td class="td-lead">Comitê de riscos</td>
+          <td>Semanal ou Quinzenal</td>
+          <td>Governança, GEPRON, GESED, Contratada</td>
+          <td>Controle de riscos e limitações identificadas</td>
+        </tr>
+        <tr>
+          <td class="td-lead">Oficina com órgão</td>
+          <td>Sob demanda</td>
+          <td>GEPRON, GESED, Órgão, Contratada</td>
+          <td>Levantamento, validação e testes de processo</td>
+        </tr>
+        <tr>
+          <td class="td-lead">Report executivo</td>
+          <td>Semanal</td>
+          <td>Governança / Coordenação</td>
+          <td>Consolidar avanço para tomada de decisão</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-header">
+    <span class="sec-label">// Dashboard de acompanhamento</span>
+    <h2>Indicadores Mínimos</h2>
+  </div>
+
+  <div class="grid-3">
+    <div class="card"><div class="card-icon icon-blue">🏛️</div><h3>Secretarias priorizadas</h3><p>Medir o avanço da estratégia de seleção de órgãos.</p></div>
+    <div class="card"><div class="card-icon icon-teal">📋</div><h3>Serviços revisados</h3><p>Medir a atuação da GESED na qualificação da Carta de Serviços.</p></div>
+    <div class="card"><div class="card-icon icon-gold">🗂️</div><h3>Processos triados</h3><p>Medir conversão da Carta de Serviços em pipeline de digitalização.</p></div>
+    <div class="card"><div class="card-icon icon-green">🗺️</div><h3>Processos mapeados</h3><p>Medir a atuação da GEPRON no mapeamento dos fluxos.</p></div>
+    <div class="card"><div class="card-icon icon-blue">⚙️</div><h3>Processos parametrizados</h3><p>Medir o avanço técnico da contratada no Digitize.</p></div>
+    <div class="card"><div class="card-icon icon-teal">🧪</div><h3>Processos testados</h3><p>Medir a maturidade operacional para implantação.</p></div>
+    <div class="card"><div class="card-icon icon-gold">🚀</div><h3>Processos implantados</h3><p>Medir o resultado concreto entregue ao cidadão.</p></div>
+    <div class="card"><div class="card-icon icon-red">⚠️</div><h3>Riscos críticos abertos</h3><p>Medir a exposição do projeto e necessidade de intervenção.</p></div>
+    <div class="card"><div class="card-icon icon-blue">📌</div><h3>Pendências por ator</h3><p>Medir gargalos de responsabilidade e acelerar resolução.</p></div>
+  </div>
+</section>
+
+<!-- ═══ DECISÕES ═══ -->
+<section id="decisoes" class="section">
+  <div class="sec-header">
+    <span class="sec-label">// Alta gestão</span>
+    <h2>Decisões que a Alta Gestão Precisa Tomar</h2>
+    <p>Para viabilizar os próximos 120 dias, estas deliberações são necessárias o quanto antes.</p>
+  </div>
+
+  <div class="decision-list" style="margin-bottom:48px">
+    <div class="decision-item"><div class="dec-num">1</div><div><p>Aprovação da estratégia de implantação por ondas com metas definidas</p></div></div>
+    <div class="decision-item"><div class="dec-num">2</div><div><p>Aprovação dos critérios e pesos da matriz de priorização de secretarias</p></div></div>
+    <div class="decision-item"><div class="dec-num">3</div><div><p>Definição das 3 a 5 secretarias iniciais da primeira onda</p></div></div>
+    <div class="decision-item"><div class="dec-num">4</div><div><p>Validação da meta mínima de 10 a 20 processos funcionando no Digitize</p></div></div>
+    <div class="decision-item"><div class="dec-num">5</div><div><p>Formalização dos papéis de GEPRON, GESED, Governança, Coordenação, órgãos e contratada</p></div></div>
+    <div class="decision-item"><div class="dec-num">6</div><div><p>Autorização para mobilização formal dos órgãos selecionados</p></div></div>
+    <div class="decision-item"><div class="dec-num">7</div><div><p>Definição do rito de acompanhamento executivo (frequência e participantes)</p></div></div>
+    <div class="decision-item"><div class="dec-num">8</div><div><p>Aprovação do tratamento diferenciado para processos complexos e integrações</p></div></div>
+  </div>
+
+  <div class="sec-header">
+    <span class="sec-label">// Encaminhamentos imediatos</span>
+    <h2>Próximos Passos com Prazo</h2>
+  </div>
+
+  <div class="action-table">
+    <div class="action-row"><div class="action-deadline">Até 5 dias</div><p>Extrair base dos 700 serviços cadastrados por órgão</p></div>
+    <div class="action-row"><div class="action-deadline">Até 7 dias</div><p>Validar e aprovar matriz de priorização de secretarias</p></div>
+    <div class="action-row"><div class="action-deadline">Até 10 dias</div><p>Selecionar secretarias candidatas com critério objetivo</p></div>
+    <div class="action-row"><div class="action-deadline">Até 15 dias</div><p>Definir lista de 20 a 30 serviços/processos candidatos</p></div>
+    <div class="action-row"><div class="action-deadline">Até 20 dias</div><p>Criar kit mínimo GEPRON de levantamento e validação</p></div>
+    <div class="action-row"><div class="action-deadline">Até 30 dias</div><p>Fechar e formalizar primeira onda de implantação</p></div>
+    <div class="action-row"><div class="action-deadline">Até 60 dias</div><p>Concluir mapeamento e validação dos processos priorizados</p></div>
+    <div class="action-row"><div class="action-deadline">Até 90 dias</div><p>Concluir parametrização e testes no Digitize</p></div>
+    <div class="action-row"><div class="action-deadline">Até 120 dias</div><p>Implantar processos selecionados e apresentar resultados</p></div>
+  </div>
+</section>
+
+<footer>
+  Plataforma Digital do Governo da Paraíba &nbsp;·&nbsp; Proposta de Direcionamento — Implantação Fase 1 &nbsp;·&nbsp; 120 dias
+</footer>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+    window.scrollTo({ top: document.querySelector('.nav-bar').offsetTop - 1, behavior: 'smooth' });
+  }
+
+  function toggleActor(card) {
+    const wasOpen = card.classList.contains('open');
+    document.querySelectorAll('.actor-card').forEach(c => c.classList.remove('open'));
+    if (!wasOpen) card.classList.add('open');
+  }
+</script>
+</body>
+</html>
